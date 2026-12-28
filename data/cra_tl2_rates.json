@@ -1,0 +1,20 @@
+{
+  "version": "2026-12-21",
+  "taxYear": 2026,
+  "source": "Canada Revenue Agency (Canada.ca) — Simplified Method Meal Rates for Transport Employees (Form TL2)",
+  "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-25500-northern-residents-deductions/meal-vehicle-rates-used-calculate-travel-expenses.html",
+  "mealRates": {
+    "CA": { "currency": "CAD", "perMeal": 23.00, "maxMealsPer24h": 3, "maxDaily": 69.00 },
+    "US": { "currency": "USD", "perMeal": 23.00, "maxMealsPer24h": 3, "maxDaily": 69.00 }
+  },
+  "hoursPerMeal": 4,
+  "deductionRate": 0.50,
+  "lineNumber": "22900",
+  "defaultUsdToCadRate": 1.40,
+  "notes": [
+    "Simplified method allows 1 meal per 4 hours away from home municipality, up to 3 meals per 24-hour period, with no meal receipts required (detailed trip logbook required).",
+    "Tax-free employer meal allowances / per diems must be subtracted from gross meal claims before applying the 50% deduction limit.",
+    "Employer MUST complete and sign Part 3 of CRA Form TL2 (and Quebec-resident flight crew also require provincial Form TP-66-V).",
+    "Worksheet aid only — not tax or accounting advice. Verify all claims and Bank of Canada exchange rates with a qualified Canadian tax professional."
+  ]
+}

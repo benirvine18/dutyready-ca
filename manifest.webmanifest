@@ -1,0 +1,17 @@
+{
+  "name": "DutyReady CA — CARs 700 & TL2 Companion",
+  "short_name": "DutyReady CA",
+  "description": "Offline-first Canadian CARs 604/703/704/705 duty, rest, rolling limits & CRA Form TL2 meal worksheet for pilots.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

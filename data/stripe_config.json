@@ -1,0 +1,40 @@
+{
+  "currency": "cad",
+  "mode": "subscription",
+  "stripeTaxEnabled": false,
+  "gstHstAlertThresholdCad": 25000,
+  "gstHstRegistrationThresholdCad": 30000,
+  "plans": [
+    {
+      "id": "founding_annual",
+      "lookupKey": "dutyready_founding_annual",
+      "name": "Founding Pilot Annual (First 100)",
+      "priceCad": 39.00,
+      "interval": "year",
+      "seatCap": 100,
+      "includesTl2Export": true,
+      "includesRollingTracker": true,
+      "includesOverlay": true
+    },
+    {
+      "id": "pro_annual",
+      "lookupKey": "dutyready_pro_annual",
+      "name": "Pro Annual",
+      "priceCad": 59.00,
+      "interval": "year",
+      "includesTl2Export": true,
+      "includesRollingTracker": true,
+      "includesOverlay": true
+    },
+    {
+      "id": "pro_monthly",
+      "lookupKey": "dutyready_pro_monthly",
+      "name": "Pro Monthly",
+      "priceCad": 7.99,
+      "interval": "month",
+      "includesTl2Export": false,
+      "includesRollingTracker": true,
+      "includesOverlay": true
+    }
+  ]
+}

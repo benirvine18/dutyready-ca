@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DutyReady CA — Canadian CARs 700 Duty Calculator & CRA Form TL2 Meal Export</title>
+  <meta name="description" content="Offline-first Canadian pilot PWA for CARs 604, 703, 704 & 705 flight/duty time limits, rolling cumulative gauges, FLICA .ics/CSV import, and 1-click CRA Form TL2 meal summary exports." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DutyReady CA",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, iOS PWA, Android PWA",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "CAD", "name": "Free CARs 700 Calculator" },
+      { "@type": "Offer", "price": "39.00", "priceCurrency": "CAD", "name": "Founding Pilot Annual" },
+      { "@type": "Offer", "price": "59.00", "priceCurrency": "CAD", "name": "Pro Annual" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">CARs 700</span>
+        <span>DutyReady CA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#tl2-estimator">TL2 Estimator</a>
+        <a href="#compare">Compare</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#guides">Pilot Guides</a>
+      </nav>
+      <div style="display:flex;gap:10px;">
+        <a class="btn btn-primary btn-sm" href="/app/">Open Free Calculator</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div class="pill-row">
+          <span class="pill">CARs 604 · 703 · 704 · 705 · Medevac</span>
+          <span class="pill amber">2026–2027 Tax Season · 1-Click CRA TL2 Part 2 Export</span>
+          <span class="pill">Offline-First Cockpit PWA</span>
+        </div>
+        <h1>CARs 700 duty limits &amp; CRA Form TL2 — without the $150/yr tax or Excel headaches.</h1>
+        <p class="lead">
+          Deterministic Canadian flight &amp; duty time math, rolling 7/28/90/365-day gauges, FLICA <code>.ics</code>/CSV roster import, user-editable CBA overlays, and 1-click CRA Form TL2 meal summaries — built to work in airplane mode.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/app/">Launch Free CARs 700 Calculator</a>
+          <a class="btn btn-amber" href="#pricing">Claim Founding Pilot — CA$39/yr</a>
+          <a class="btn btn-outline" href="#tl2-estimator">Estimate Your 2026 TL2 Claim</a>
+        </div>
+        <div class="trust-strip">
+          <span>✓ 100% deterministic AC 700-047 math (zero AI guessing)</span>
+          <span>✓ Zero FLICA password scraping (<code>.ics</code> / CSV drop-in)</span>
+          <span>✓ Canadian data residency (<code>ca-central-1</code> Montreal)</span>
+          <span>✓ Works 30+ days offline</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-eyebrow">Built for Canadian Commercial Crews</div>
+        <h2>Everything you need in the flight deck and at tax time.</h2>
+        <p class="sub">Start with the unlimited free CARs Subpart 700 calculator, then unlock rolling cumulative limits, schedule imports, custom CBA overlays, and CRA Form TL2 exports when you want them.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Deterministic CARs 700 Engine</h3>
+            <p>Full Transport Canada <code>700.28</code> FDP tables, WOCL (<code>700.51</code>), split duty (<code>700.50</code>), delayed report (<code>700.52</code>), positioning (<code>700.43</code>), UOC (<code>700.63</code>), timezone rest (<code>700.42</code>), and reserve/RAP (<code>700.70</code>) with exact clause citations.</p>
+          </div>
+          <div class="card">
+            <h3>Shareable Pushback Legality Card</h3>
+            <p>Need to push back on Crew Scheduling at 0500L? Export a clean summary card citing the exact CARs section, max FDP, and minimum rest requirement.</p>
+          </div>
+          <div class="card">
+            <h3>Rolling 7 / 28 / 90 / 365-Day Gauges</h3>
+            <p>Live cumulative flight &amp; duty time tracking (60h/70h, 112h/192h, 300h, 1,000h/2,200h), 33% reserve / 100% standby credit (CARs 700.29), and multi-operator baseline hours.</p>
+          </div>
+          <div class="card">
+            <h3>FLICA <code>.ics</code> &amp; CSV Roster Import</h3>
+            <p>Drop in exported <code>.ics</code> calendar files or CSVs from FLICA, Flight Crew View, LogTen, or ForeFlight. We never ask for or store your airline portal login.</p>
+          </div>
+          <div class="card">
+            <h3>User-Editable CBA Overlay Builder</h3>
+            <p>Layer your own stricter company or collective-agreement rules locally without any proprietary airline manuals bundled in the app.</p>
+          </div>
+          <div class="card">
+            <h3>1-Click CRA Form TL2 Part 2 Export</h3>
+            <p>Turn your imported 2026 trip &amp; layover schedule into an audit-ready CSV/PDF trip logbook summary using CRA's simplified meal method (CA$23/meal Canada, US$23/meal U.S.).</p>
+          </div>
+          <div class="card">
+            <h3>CARs 700 Medevac &amp; Northern Exemptions</h3>
+            <p>Dedicated Division IV Medevac mode (<code>700.100–700.135</code>: 14h flat FDP, 40h/60h 7-day, 120h/100h 30-day, 10h + travel rest, augmented crew) plus user-editable northern fatigue exemption overlays.</p>
+          </div>
+          <div class="card">
+            <h3>Live FDP, Rest &amp; WOCL Timers</h3>
+            <p>Real-time flight duty countdowns, minimum rest release timers, WOCL (<code>02:00–05:59</code>) &amp; controlled-rest timers, plus optional local alerts before you hit a limit.</p>
+          </div>
+          <div class="card">
+            <h3>Offline North American Airport Map</h3>
+            <p>Zero-cell ICAO/IATA lookup, local-vs-acclimatized timezone offset checks (<code>700.42</code>), and visual trip route mapping right inside the offline PWA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tl2-estimator">
+      <div class="container">
+        <div class="section-eyebrow">Q1 2027 Tax Season Preview</div>
+        <h2>CRA Form TL2 Simplified Meal Deduction Estimator</h2>
+        <p class="sub">Stop manually counting layover meals in spreadsheets. Slide your 2026 trip days below to preview your potential CRA Line 22900 simplified meal deduction before importing your schedule into DutyReady CA Pro.</p>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="field">
+              <label for="caDays"><span>Domestic Canada Layover Days Away (≥12h)</span><span class="tabular" id="caDaysVal">95 days</span></label>
+              <input id="caDays" type="range" min="0" max="220" value="95" />
+            </div>
+            <div class="field">
+              <label for="usDays"><span>U.S. Layover Days Away (≥12h)</span><span class="tabular" id="usDaysVal">35 days</span></label>
+              <input id="usDays" type="range" min="0" max="150" value="35" />
+            </div>
+            <div class="field">
+              <label for="fxRate"><span>2026 Avg USD → CAD Exchange Rate (BoC)</span><span class="tabular" id="fxRateVal">1.38</span></label>
+              <input id="fxRate" type="range" min="1.25" max="1.50" step="0.01" value="1.38" />
+            </div>
+            <div class="field">
+              <label for="perDiem"><span>Tax-Free Employer Meal Per Diems Received (CAD)</span></label>
+              <input id="perDiem" type="number" min="0" max="30000" step="100" value="4200" />
+            </div>
+            <p style="font-size:0.82rem;color:var(--muted);">
+              Uses verified Canada.ca simplified rates: <strong>CA$23/meal</strong> (Canada) &amp; <strong>US$23/meal</strong> (U.S.), 1 meal per 4 hrs away (max 3 meals/24h = $69/day), minus non-taxable employer per diems, × <strong>50%</strong> deductible on Line 22900.
+            </p>
+          </div>
+
+          <div class="result-panel">
+            <div style="font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--sky);font-weight:700;">Estimated CRA Line 22900 Deduction</div>
+            <div class="big-num tabular" id="deductionOut">CA$2,843</div>
+            <div style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">Est. tax savings at ~30%–43% marginal bracket: <strong style="color:var(--text);" class="tabular" id="taxSavedOut">CA$853 – CA$1,222</strong></div>
+
+            <div class="stat-row"><span>Gross Simplified Meals (Canada + U.S.)</span><strong class="tabular" id="grossOut">CA$9,886</strong></div>
+            <div class="stat-row"><span>Less Tax-Free Employer Per Diems</span><strong class="tabular" id="pdOut">-CA$4,200</strong></div>
+            <div class="stat-row"><span>Net Unreimbursed Meal Claim</span><strong class="tabular" id="netOut">CA$5,686</strong></div>
+            <div class="stat-row"><span>DutyReady CA Founding Annual Cost</span><strong class="tabular" style="color:var(--sky);">CA$39 / yr</strong></div>
+
+            <div style="margin-top:18px;">
+              <a class="btn btn-amber" style="width:100%;" href="#pricing">Export Your Real 2026 TL2 Log — CA$39/yr</a>
+            </div>
+            <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;margin-bottom:0;">
+              <strong>Important CRA note:</strong> DutyReady CA generates your <strong>Part 2 trip &amp; meal summary log</strong>. Your employer must still complete and sign <strong>Form TL2 Part 3</strong> (and Quebec pilots also file provincial <strong>Form TP-66-V</strong>). Not tax advice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="section-eyebrow">Head-to-Head Comparison</div>
+        <h2>Why Canadian pilots switch to DutyReady CA</h2>
+        <p class="sub">Built from day one around Canadian CARs 604/703/704/705 workflows, junior-FO pricing, and Canadian tax season.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="col-us">DutyReady CA</th>
+                <th>DutyCheck.ca</th>
+                <th>Flight Crew View</th>
+                <th>ALPA Mobile</th>
+                <th>tiredpilots.ca</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Annual Price</strong></td>
+                <td class="col-us tabular"><strong>CA$59/yr</strong> <span style="color:var(--amber);">(CA$39 Founding)</span></td>
+                <td class="tabular">CA$149.99/yr</td>
+                <td class="tabular">US$24.99/yr</td>
+                <td>Free (705 union)</td>
+                <td>Free</td>
+              </tr>
+              <tr>
+                <td>CARs 604 / 703 / 704 / 705</td>
+                <td class="col-us yes">✓ All 4 subparts</td>
+                <td class="yes">✓ All 4 subparts</td>
+                <td class="no">Limited 703/704</td>
+                <td class="no">705 only</td>
+                <td class="no">Base 700.28 only</td>
+              </tr>
+              <tr>
+                <td>Rolling 7 / 28 / 90 / 365 Gauges</td>
+                <td class="col-us yes">✓ + 33% Reserve</td>
+                <td class="yes">✓ Included</td>
+                <td class="no">Partial</td>
+                <td class="no">No logbook</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>FLICA <code>.ics</code> / CSV Import (No Login Scraping)</td>
+                <td class="col-us yes">✓ Included</td>
+                <td class="no">Manual entry</td>
+                <td class="no">FLICA-only</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>User-Editable CBA Overlay</td>
+                <td class="col-us yes">✓ Included</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+                <td class="no">Fixed</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>1-Click CRA Form TL2 Part 2 Export</td>
+                <td class="col-us yes">✓ CSV + PDF Log</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Offline Cockpit Mode</td>
+                <td class="col-us yes">✓ 30-day offline PWA</td>
+                <td class="yes">✓ Offline app</td>
+                <td class="yes">✓ Offline</td>
+                <td class="yes">✓ Offline</td>
+                <td class="no">Web only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-eyebrow">Simple Canadian Pricing (CAD)</div>
+        <h2>Free for daily checks. Pro pays for itself in one tax filing.</h2>
+        <p class="sub">Direct Stripe Canada web checkout (no Apple App Store markup). Cancel anytime. Refer a crewmate and <strong>Give 2 Months, Get 2 Months</strong> free.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="pill">Free Forever</div>
+            <div class="price-tag tabular">CA$0</div>
+            <div class="price-sub">No credit card required</div>
+            <ul class="check-list">
+              <li>Unlimited single-day CARs 604/703/704/705 FDP &amp; rest calc</li>
+              <li>Split duty, WOCL, delayed report, UOC, timezone rest</li>
+              <li>Shareable "Crew Scheduling Pushback" legality card</li>
+              <li>Works offline as an iOS/Android Home Screen PWA</li>
+            </ul>
+            <a class="btn btn-outline" style="width:100%;" href="/app/">Open Free Calculator</a>
+          </div>
+
+          <div class="card highlight">
+            <div class="pill amber">First 100 Pilots · Save 74% vs DutyCheck</div>
+            <div class="price-tag tabular">CA$39 <span style="font-size:1rem;font-weight:500;color:var(--muted);">/ yr</span></div>
+            <div class="price-sub">Locked Founding rate (regular Pro CA$59/yr or CA$7.99/mo)</div>
+            <ul class="check-list">
+              <li>Everything in Free, plus full 7/28/90/365-day cumulative tracking</li>
+              <li>FLICA <code>.ics</code>, FCV, LogTen &amp; ForeFlight CSV import</li>
+              <li>1-click CRA Form TL2 Part 2 meal/lodging CSV &amp; PDF export</li>
+              <li>Custom user-editable Company / CBA rule overlays</li>
+              <li>Cloud sync (<code>ca-central-1</code>) + 30-day offline license</li>
+            </ul>
+            <a class="btn btn-amber" style="width:100%;" href="/app/?upgrade=founding">Claim Founding Pilot (CA$39/yr)</a>
+          </div>
+
+          <div class="card">
+            <div class="pill">FTUs &amp; 703/704 Operators</div>
+            <div class="price-tag tabular">CA$499 <span style="font-size:1rem;font-weight:500;color:var(--muted);">/ yr</span></div>
+            <div class="price-sub">10 pilot seats · CA$49.90/seat/yr</div>
+            <ul class="check-list">
+              <li>10 Pro seats with centralized billing in CAD</li>
+              <li>Shared custom operator rule profile template</li>
+              <li>Ideal for Canadian FTUs, charter, medevac &amp; bush ops</li>
+              <li>Priority onboarding &amp; CSV template setup</li>
+            </ul>
+            <a class="btn btn-outline" style="width:100%;" href="mailto:hello@dutyready.ca?subject=DutyReady%20CA%2010-Seat%20Pack">Request 10-Seat Pack</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offline-pwa">
+      <div class="container">
+        <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center;">
+          <div>
+            <div class="section-eyebrow">Cockpit Offline Tip (iOS &amp; iPadOS)</div>
+            <h2 style="font-size:1.55rem;">Install to your Home Screen in 10 seconds</h2>
+            <p style="color:var(--muted);margin:0;">
+              Apple Safari clears browser-tab storage after 7 days of inactivity, but <strong>Home Screen-installed PWAs are exempt</strong> and stay ready in airplane mode for 30+ days without needing the App Store.
+            </p>
+          </div>
+          <div>
+            <ol style="margin:0;padding-left:20px;color:#cbd5e1;font-size:0.94rem;">
+              <li style="margin-bottom:8px;">Open <strong>DutyReady CA</strong> in Safari on your iPhone or iPad EFB.</li>
+              <li style="margin-bottom:8px;">Tap the <strong>Share</strong> icon (square with upward arrow) → <strong>Add to Home Screen</strong>.</li>
+              <li>Launch from your Home Screen icon — your CARs tables, duty log, and Pro entitlement stay cached offline and sync automatically when back on Wi-Fi/LTE.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides">
+      <div class="container">
+        <div class="section-eyebrow">Canadian Pilot Reference Guides</div>
+        <h2>Plain-English CARs 700 &amp; CRA Form TL2 Guides</h2>
+        <p class="sub">Direct breakdowns with exact Transport Canada CARs citations and verified CRA simplified meal rules.</p>
+        <div class="grid-3">
+          <a class="card" href="guides/cars-700-duty-calculator.html" style="text-decoration:none;color:inherit;">
+            <h3>CARs 700 Duty Calculator Guide →</h3>
+            <p>How Transport Canada <code>700.28</code> FDP tables, WOCL, split duty, and UOC work across Canadian operations.</p>
+          </a>
+          <a class="card" href="guides/cars-703-704-flight-duty-limits.html" style="text-decoration:none;color:inherit;">
+            <h3>CARs 703 &amp; 704 Flight Duty Limits →</h3>
+            <p>Cumulative 7/28/90/365-day limits and rest rules for Canadian air taxi, commuter, charter, and medevac crews.</p>
+          </a>
+          <a class="card" href="guides/cra-tl2-pilot-meal-calculator.html" style="text-decoration:none;color:inherit;">
+            <h3>CRA Form TL2 Meal Calculator (2026) →</h3>
+            <p>Verified CA$23/US$23 simplified meal rates, 4-hour rule, Line 22900 50% deduction, Part 3 signature &amp; QC TP-66-V.</p>
+          </a>
+          <a class="card" href="guides/flica-to-cra-tl2.html" style="text-decoration:none;color:inherit;">
+            <h3>FLICA / <code>.ics</code> to CRA TL2 Workflow →</h3>
+            <p>Export your annual schedule without sharing airline passwords and generate an audit-ready 6-year trip log.</p>
+          </a>
+          <a class="card" href="guides/cars-700-42-timezone-rest.html" style="text-decoration:none;color:inherit;">
+            <h3>CARs 700.42 Time Zone Rest Rules →</h3>
+            <p>Crossing 4+ time zones, acclimatization windows, and minimum local-night recovery rest explained.</p>
+          </a>
+          <a class="card" href="guides/cars-700-70-reserve-33-rule.html" style="text-decoration:none;color:inherit;">
+            <h3>CARs 700.70 Reserve &amp; 33% Rule →</h3>
+            <p>How Reserve Availability Periods (RAP), standby, and the 33% cumulative duty credit actually count.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="disclaimer-box">
+          <strong>Mandatory Safety, Regulatory &amp; Tax Disclaimer:</strong> DutyReady CA is a planning and situational-awareness aid only. It is <strong>not</strong> an approved airline dispatch system, official legal flight-duty record, or tax filing service. Always verify flight and duty limits against official Transport Canada Canadian Aviation Regulations (CARs), your Company Operations Manual (COM), and Crew Scheduling. CRA Form TL2 outputs are Part 2 trip/meal log summaries only; your employer must still complete and sign Form TL2 Part 3 (and Quebec residents must also file Revenu Québec Form TP-66-V). Consult a qualified Canadian tax professional for personal tax advice.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text);">DutyReady CA</strong> · Built for Canadian Commercial Pilots<br />
+        <span>Hosted in Canada (<code>ca-central-1</code>) · Prices in CAD</span>
+      </div>
+      <div class="footer-links">
+        <a href="/app/">Calculator App</a>
+        <a href="guides/cra-tl2-pilot-meal-calculator.html">CRA TL2 Guide</a>
+        <a href="privacy.html">Privacy (PIPEDA)</a>
+        <a href="terms.html">Terms &amp; Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const caDays = document.getElementById('caDays');
+      const usDays = document.getElementById('usDays');
+      const fxRate = document.getElementById('fxRate');
+      const perDiem = document.getElementById('perDiem');
+
+      const fmt = (n) => 'CA$' + Math.round(n).toLocaleString('en-CA');
+
+      function update() {
+        const ca = Number(caDays.value) || 0;
+        const us = Number(usDays.value) || 0;
+        const fx = Number(fxRate.value) || 1.38;
+        const pd = Math.max(0, Number(perDiem.value) || 0);
+
+        document.getElementById('caDaysVal').textContent = ca + ' days';
+        document.getElementById('usDaysVal').textContent = us + ' days';
+        document.getElementById('fxRateVal').textContent = fx.toFixed(2);
+
+        // CRA Simplified Method: 3 meals/24h @ CA$23 (Canada) or US$23 (US)
+        const grossCAD = (ca * 3 * 23) + (us * 3 * 23 * fx);
+        const netClaim = Math.max(0, grossCAD - pd);
+        const deduction = netClaim * 0.50;
+
+        document.getElementById('grossOut').textContent = fmt(grossCAD);
+        document.getElementById('pdOut').textContent = '-' + fmt(pd);
+        document.getElementById('netOut').textContent = fmt(netClaim);
+        document.getElementById('deductionOut').textContent = fmt(deduction);
+        document.getElementById('taxSavedOut').textContent = fmt(deduction * 0.30) + ' – ' + fmt(deduction * 0.43);
+      }
+
+      [caDays, usDays, fxRate, perDiem].forEach((el) => el.addEventListener('input', update));
+      update();
+    })();
+  </script>
+</body>
+</html>

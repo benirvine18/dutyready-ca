@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DutyReady CA" />
+  <title>DutyReady CA v2 — CARs 700, Medevac, Live Timers &amp; CRA TL2</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="DutyReady CA icon" />
+        <div>
+          <h1>DutyReady CA <span style="font-size:0.75rem;color:var(--accent);font-weight:700;">v2</span></h1>
+          <div class="sub">CARs 604 / 703 / 704 / 705 / Medevac · Offline PWA</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="./landing/index.html" class="chip" style="text-decoration:none;">Landing</a>
+        <span id="offlineBadge" class="badge ok">Offline Ready</span>
+      </div>
+    </header>
+
+    <div id="iosInstallBanner" class="ios-banner">
+      <strong>iPhone / iPad Tip:</strong> Tap <strong>Share → Add to Home Screen</strong> so Safari never evicts your offline logs and enables Home Screen alerts.
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="daily">Daily Calc</button>
+      <button data-tab="timers">Timers</button>
+      <button data-tab="rolling">Rolling</button>
+      <button data-tab="map">Route Map</button>
+      <button data-tab="tl2">Import &amp; TL2</button>
+      <button data-tab="overlay">Options &amp; CBA</button>
+    </nav>
+
+    <!-- TAB 1: DAILY CALCULATOR (Standard 700/604 + Division IV Medevac) -->
+    <section id="tab-daily" class="tab-panel active">
+      <div class="card">
+        <h2>
+          <span>CARs Subpart 700 / 604 / Medevac Daily Duty</span>
+          <span id="overlayActiveTag" class="badge">CARs Base Only</span>
+        </h2>
+        <div class="grid-3">
+          <label class="field">Operation Subpart
+            <select id="dSubpart">
+              <option value="705">CARs 705 — Airline</option>
+              <option value="704">CARs 704 — Commuter</option>
+              <option value="703">CARs 703 — Air Taxi</option>
+              <option value="medevac">CARs 700 Div IV — Medevac</option>
+              <option value="604">CARs 604 — Private</option>
+            </select>
+          </label>
+          <label class="field">Report Time (Local Acclimatized)
+            <input id="dReport" type="time" value="07:00" />
+          </label>
+          <label class="field">Sectors / Legs
+            <input id="dSectors" type="number" min="1" max="24" value="2" />
+          </label>
+          <label class="field" id="fBand">Avg Flight Duration Band
+            <select id="dBand">
+              <option value="gt50">Over 50 min</option>
+              <option value="m30to50">30 to 50 min</option>
+              <option value="lt30">Under 30 min</option>
+            </select>
+          </label>
+          <label class="field" id="fLocation">Rest Location
+            <select id="dLocation">
+              <option value="away">Away from Home Base (10h)</option>
+              <option value="home">Home Base (12h)</option>
+              <option value="home_hotel">Home Base Hotel (10h)</option>
+            </select>
+          </label>
+          <label class="field">Time Zones Crossed
+            <input id="dTz" type="number" min="0" max="12" value="0" />
+          </label>
+          <label class="field">Post-Flight Duties (min)
+            <input id="dPostFlight" type="number" min="0" max="120" value="15" />
+          </label>
+          <label class="field">Split-Duty Break (min)
+            <input id="dSplitBreak" type="number" min="0" max="600" value="0" />
+          </label>
+          <label class="field" id="fRapStart">Reserve Start (if RAP Callout)
+            <input id="dRapStart" type="time" value="" />
+          </label>
+        </div>
+
+        <!-- Medevac-only controls (CARs 700.100-700.135) -->
+        <div id="medevacFields" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+          <div class="grid-3">
+            <label class="field">Rest Facility Travel (round-trip min, 700.116)
+              <input id="mTravelMin" type="number" min="0" max="180" value="30" />
+            </label>
+            <label class="field">Augmented Crew (700.131, ≤3 legs)
+              <select id="mAugmented">
+                <option value="none">None (14h base)</option>
+                <option value="observer">+1 Crew — Observer Seat (15h)</option>
+                <option value="class2">+1 Crew — Class 2 Rest (17h)</option>
+                <option value="class1">+1 Crew — Class 1 Rest (20h)</option>
+              </select>
+            </label>
+            <label class="field">Delayed Report Notice (hrs, &gt;3h 700.121)
+              <input id="mDelayHrs" type="number" min="0" max="12" step="0.5" value="0" />
+            </label>
+            <label class="field">Medevac UOC Extension (hrs, max 3h 700.133)
+              <input id="mUocHrs" type="number" min="0" max="3" step="0.5" value="0" />
+            </label>
+            <label class="field">Post-FDP Positioning Excess (min, 700.117)
+              <input id="mPosMin" type="number" min="0" max="300" value="0" />
+            </label>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <label class="check"><input id="mReserveNight" type="checkbox" /> Reserve callout 22:00–06:00 / no protected 10h rest (700.134 → 10h FDP + 50% rest)</label>
+            <label class="check"><input id="mNda" type="checkbox" /> Inside Northern Domestic Airspace (700.132 exempts &gt;4 TZ cap)</label>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <label class="check"><input id="dSuitAcc" type="checkbox" checked /> Suitable accommodation for split duty</label>
+          <label class="check" id="fBreakWocl"><input id="dBreakWocl" type="checkbox" /> Split break occurs in WOCL (02:00–05:59)</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Result &amp; Legality Summary</span>
+          <span id="woclBadge" class="badge ok">No WOCL</span>
+        </h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">Max FDP</div>
+            <div id="kMaxFdp" class="k-val">—</div>
+            <div id="kGov" class="k-sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">FDP Hard End</div>
+            <div id="kFdpEnd" class="k-val">—</div>
+            <div id="kRelease" class="k-sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Min Rest</div>
+            <div id="kMinRest" class="k-val">—</div>
+            <div id="kRestCit" class="k-sub">CAR 700.40 / .42</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Earliest Next Report</div>
+            <div id="kNextReport" class="k-val">—</div>
+            <div class="k-sub">After post-flight</div>
+          </div>
+        </div>
+        <div id="rapAlert" class="alert warn" style="display:none;margin-top:10px;"></div>
+        <div id="northernExemptionBanner" class="exemption-banner" style="display:none;"></div>
+        <div class="citations-box">
+          <strong>Show the Math (CARs Citations):</strong>
+          <ul id="dCitations"></ul>
+        </div>
+        <div class="btn-row">
+          <button id="btnCopyCard" class="btn-primary">Copy Legality Card</button>
+          <button id="btnStartTimerFromDaily" class="btn-secondary">Start Live FDP Timer →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE COCKPIT TIMERS & OFFLINE ALERTS -->
+    <section id="tab-timers" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>Live FDP &amp; Rest Countdown</span>
+          <span id="timerStatusBadge" class="badge">Standby</span>
+        </h2>
+        <div class="timer-hero">
+          <div id="timerModeLabel" class="timer-sub">No active duty timer — tap Start FDP Now or launch from Daily Calc</div>
+          <div id="timerClock" class="timer-clock ok">00:00:00</div>
+          <div id="timerMeta" class="timer-sub">Timestamp-anchored (zero iOS Safari drift)</div>
+        </div>
+        <div class="btn-row">
+          <button id="btnStartFdpNow" class="btn-primary">Start FDP Now (from Daily Calc)</button>
+          <button id="btnEnterUoc" class="btn-warn">Enter UOC (+2h / +3h)</button>
+          <button id="btnStartRestNow" class="btn-secondary">Blocks-In → Start Rest Timer</button>
+          <button id="btnStopTimer" class="btn-danger">Reset Timer</button>
+        </div>
+        <div class="btn-row">
+          <button id="btnWakeLock" class="btn-secondary">Keep Screen Awake: OFF</button>
+          <button id="btnEnableNotif" class="btn-secondary">Enable Foreground Alerts</button>
+          <button id="btnExportAlarmIcs" class="btn-secondary">Export Offline Alarm (.ics VALARM)</button>
+        </div>
+        <p id="notifStatus" class="muted" style="margin-top:8px;font-size:0.82rem;">
+          Tip: Export Offline Alarm (.ics) adds -60m &amp; -30m native iPhone / Apple Watch alerts that fire 100% offline even in northern Canada with zero cell signal.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Controlled Rest Timer (CAR 700.72 / 700.135)</span>
+          <span id="crBadge" class="badge">Ready</span>
+        </h2>
+        <p class="muted" style="font-size:0.86rem;">
+          45-minute cruise controlled rest automatically transitions into the mandatory <strong>15-minute post-rest recovery / no-duties buffer</strong>.
+        </p>
+        <div class="timer-hero" style="padding:14px;">
+          <div id="crStageLabel" class="timer-sub">45m Cruise Rest + 15m Recovery Buffer</div>
+          <div id="crClock" class="timer-clock ok" style="font-size:2.1rem;">45:00</div>
+        </div>
+        <div class="btn-row">
+          <button id="btnStartCr" class="btn-primary">Start 45m Controlled Rest</button>
+          <button id="btnStopCr" class="btn-secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROLLING LIMITS (Standard 700.27/29 + Medevac 700.103/119/120) -->
+    <section id="tab-rolling" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>Multi-Operator Rolling Limits</span>
+          <span id="rollingCountBadge" class="badge">0 entries</span>
+        </h2>
+        <div class="grid-3">
+          <label class="field">Reference Date
+            <input id="rRefDate" type="date" />
+          </label>
+          <label class="field">Rolling Regime
+            <select id="rRegime">
+              <option value="standard">Standard CARs 700.27 / 700.29</option>
+              <option value="medevac">Medevac CARs 700.103 / .119 / .120</option>
+            </select>
+          </label>
+          <label class="field">7-Day Duty / Medevac Option
+            <select id="rOption">
+              <option value="option1">Standard Opt 1 (60h/7d) · Med 704/705 (40h/7d)</option>
+              <option value="option2">Standard Opt 2 (70h/7d) · Med 703/Heli (60h/7d)</option>
+            </select>
+          </label>
+        </div>
+        <div id="rollingAlerts" style="margin-top:10px;"></div>
+        <div id="rollingGauges" class="gauges-grid" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h2><span>Quick Manual Duty Entry</span></h2>
+        <div class="grid-3">
+          <label class="field">Date <input id="mDate" type="date" /></label>
+          <label class="field">Operator <input id="mOp" type="text" placeholder="e.g. Regional / Charter" /></label>
+          <label class="field">Subpart
+            <select id="mSubpart">
+              <option value="705">705</option><option value="704">704</option><option value="703">703</option><option value="medevac">Medevac</option><option value="604">604</option>
+            </select>
+          </label>
+          <label class="field">Flight Hrs <input id="mFlight" type="number" step="0.1" value="4.5" /></label>
+          <label class="field">Duty / FDP Hrs <input id="mDuty" type="number" step="0.1" value="9.0" /></label>
+          <label class="field">Away / TAFB Hrs (TL2) <input id="mAway" type="number" step="0.5" value="24" /></label>
+          <label class="field">Region
+            <select id="mRegion"><option value="CA">Canada (CA$23)</option><option value="US">U.S. (US$23)</option></select>
+          </label>
+          <label class="field">Per Diem Received (CA$) <input id="mPerDiem" type="number" step="1" value="0" /></label>
+          <label class="field">Notes / Route <input id="mNotes" type="text" placeholder="CYUL-CYYZ-KORD" /></label>
+        </div>
+        <div class="btn-row">
+          <button id="btnAddEntry" class="btn-primary">Add Duty Entry</button>
+          <button id="btnLoadDemo" class="btn-secondary">Load Sample 7-Day Log</button>
+          <button id="btnClearLogs" class="btn-danger">Clear All Logs</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>Logged Duty History</span></h2>
+        <div id="logTableWrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OFFLINE ROUTE & AIRPORT MAP -->
+    <section id="tab-map" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>Offline North American Route &amp; Timezone Map</span>
+          <span id="mapTl2Badge" class="badge ok">CA$23/meal</span>
+        </h2>
+        <div class="grid-2">
+          <label class="field">Route / Pairing (ICAO or IATA codes)
+            <input id="mapRouteInput" type="text" value="CYUL-CYYZ-KORD-CYUL" placeholder="e.g. CYHZ-CYVR or CYEG-CYZF" />
+          </label>
+          <div style="display:flex;align-items:flex-end;gap:8px;">
+            <button id="btnAnalyzeRoute" class="btn-primary">Plot Route</button>
+            <button id="btnPushRouteDaily" class="btn-secondary">Push to Daily Calc →</button>
+          </div>
+        </div>
+        <div class="chip-row">
+          <button class="chip" data-route="CYUL-CYYZ-KORD-CYUL">YUL → YYZ → ORD (US TL2)</button>
+          <button class="chip" data-route="CYHZ-CYVR">YHZ → YVR (4h TZ / 700.42)</button>
+          <button class="chip" data-route="CYEG-CYZF-CYEV">YEG → YZF → YEV (Northern NDA)</button>
+          <button class="chip" data-route="CYQT-CYXL-CYRL-CYPL">NW Ontario Medevac Loop</button>
+          <button class="chip" data-route="CYYT-CYUL-CYVR">YYT → YUL → YVR (4.5h TZ)</button>
+        </div>
+
+        <div class="kpi-grid" style="margin-top:12px;">
+          <div class="kpi"><div class="k-label">Sectors</div><div id="mKpiSectors" class="k-val">—</div></div>
+          <div class="kpi"><div class="k-label">Total Distance</div><div id="mKpiNm" class="k-val">—</div></div>
+          <div class="kpi"><div class="k-label">Max TZ Crossing</div><div id="mKpiTz" class="k-val">—</div></div>
+          <div class="kpi"><div class="k-label">CRA TL2 / NDA</div><div id="mKpiRegion" class="k-val">—</div></div>
+        </div>
+        <div id="mapRuleNote" class="alert" style="margin-top:10px;"></div>
+        <div id="mapSvgWrap" class="map-wrap"></div>
+        <div id="mapLegTable" class="table-wrap" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: IMPORT & CRA FORM TL2 -->
+    <section id="tab-tl2" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>Smart Schedule &amp; Logbook Import (100% Client-Side)</span>
+          <span class="badge ok">Auto-Dedupe</span>
+        </h2>
+        <div class="grid-2">
+          <label class="field">Import FLICA / Calendar `.ics`
+            <input id="fileIcs" type="file" accept=".ics,text/calendar" />
+          </label>
+          <label class="field">Import CSV / TSV (ForeFlight · LogTen · FCV · Generic)
+            <input id="fileCsv" type="file" accept=".csv,.tsv,.txt,text/csv" />
+          </label>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <label class="field">Google Sheets Published CSV URL (optional pull)
+            <input id="sheetsUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv" />
+          </label>
+          <div style="display:flex;align-items:flex-end;">
+            <button id="btnPullSheets" class="btn-secondary">Pull Google Sheet CSV</button>
+          </div>
+        </div>
+        <div id="importFeedback" class="muted" style="margin-top:8px;font-size:0.85rem;"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>CRA Form TL2 Meal Claim Summary (Simplified Method)</span>
+          <span id="tl2PlanBadge" class="badge">Annual Pro Export</span>
+        </h2>
+        <div class="grid-3">
+          <label class="field">Tax Year <input id="tl2Year" type="number" value="2026" /></label>
+          <label class="field">USD → CAD Rate (BoC Avg) <input id="tl2Fx" type="number" step="0.01" value="1.37" /></label>
+          <label class="field">Province of Residence
+            <select id="tl2Prov">
+              <option value="ON">Ontario</option><option value="QC">Quebec (TP-66-V)</option>
+              <option value="BC">British Columbia</option><option value="AB">Alberta</option>
+              <option value="MB">Manitoba</option><option value="SK">Saskatchewan</option>
+              <option value="NS">Nova Scotia</option><option value="NB">New Brunswick</option>
+              <option value="NL">Newfoundland &amp; Labrador</option><option value="NT">NWT / YT / NU</option>
+            </select>
+          </label>
+        </div>
+        <div class="kpi-grid" style="margin-top:12px;">
+          <div class="kpi"><div class="k-label">Total Meals</div><div id="tl2Meals" class="k-val">0</div></div>
+          <div class="kpi"><div class="k-label">Gross Meal Allowance</div><div id="tl2Gross" class="k-val">$0</div></div>
+          <div class="kpi"><div class="k-label">Less Per Diems</div><div id="tl2PerDiem" class="k-val">$0</div></div>
+          <div class="kpi"><div class="k-label">Line 22900 (50%)</div><div id="tl2Net" class="k-val">$0</div></div>
+        </div>
+        <div id="tl2Notices" class="citations-box" style="margin-top:10px;"></div>
+        <div class="btn-row">
+          <button id="btnExportTl2" class="btn-primary">Export CRA TL2 Part 2 CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PILOT PREFERENCES & CBA OVERLAY -->
+    <section id="tab-overlay" class="tab-panel">
+      <div class="card">
+        <h2><span>Pilot Preferences &amp; Display Options</span></h2>
+        <div class="grid-3">
+          <label class="field">Default Operation Subpart
+            <select id="pSubpart">
+              <option value="705">CARs 705 — Airline</option>
+              <option value="704">CARs 704 — Commuter</option>
+              <option value="703">CARs 703 — Air Taxi</option>
+              <option value="medevac">CARs 700 Div IV — Medevac</option>
+              <option value="604">CARs 604 — Private</option>
+            </select>
+          </label>
+          <label class="field">Home Base ICAO
+            <input id="pHomeIcao" type="text" maxlength="4" value="CYUL" />
+          </label>
+          <label class="field">Cockpit Theme
+            <select id="pTheme">
+              <option value="dark">Cockpit Dark (Default)</option>
+              <option value="oled-red">Night Red OLED</option>
+              <option value="daylight">Daylight High-Contrast</option>
+            </select>
+          </label>
+          <label class="field">Duration Format
+            <select id="pDurFmt">
+              <option value="hhmm">HH:MM (12h 30m)</option>
+              <option value="decimal">Decimal (12.50h)</option>
+            </select>
+          </label>
+          <label class="field">Default Post-Flight (min)
+            <input id="pPostFlight" type="number" min="0" max="120" value="15" />
+          </label>
+          <label class="field">Province (TL2 / TP-66-V)
+            <select id="pProv">
+              <option value="ON">Ontario</option><option value="QC">Quebec (TP-66-V)</option>
+              <option value="BC">British Columbia</option><option value="AB">Alberta</option>
+              <option value="MB">Manitoba</option><option value="SK">Saskatchewan</option>
+              <option value="NS">Nova Scotia</option><option value="NT">NWT / YT / NU</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <label class="check"><input id="pSpIfr" type="checkbox" /> Single-Pilot IFR default (8h/24h limit)</label>
+          <label class="check"><input id="pMedOnCall" type="checkbox" /> Medevac On-Call (100h/30d vs 120h/30d)</label>
+          <label class="check"><input id="pNorthEx" type="checkbox" /> Enable TC Dec 15, 2026 Northern/Remote Exemption Reference (14h FDP · 70h/7d · 210h/28d)</label>
+        </div>
+        <div class="btn-row">
+          <button id="btnSavePrefs" class="btn-primary">Save Preferences</button>
+          <button id="btnBackupJson" class="btn-secondary">Export JSON Backup</button>
+          <label class="btn-secondary" style="display:inline-flex;align-items:center;cursor:pointer;">
+            Restore Backup <input id="fileRestoreJson" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>Custom Company / CBA Overlay (Stricter Limit Wins)</span></h2>
+        <label class="check" style="margin-bottom:10px;"><input id="oEnabled" type="checkbox" /> Enable Custom CBA / Company Overlay</label>
+        <div class="grid-3">
+          <label class="field">Profile Name <input id="oName" type="text" placeholder="e.g. My Airline CBA" /></label>
+          <label class="field">Max FDP Cap (hrs) <input id="oMaxFdp" type="number" step="0.5" placeholder="e.g. 12.5" /></label>
+          <label class="field">Min Rest Home (hrs) <input id="oRestHome" type="number" step="0.5" placeholder="e.g. 12" /></label>
+          <label class="field">Min Rest Away (hrs) <input id="oRestAway" type="number" step="0.5" placeholder="e.g. 10.5" /></label>
+          <label class="field">28-Day Flight Cap (hrs) <input id="oFlt28" type="number" step="1" placeholder="e.g. 85" /></label>
+          <label class="field">7-Day Duty Cap (hrs) <input id="oDuty7" type="number" step="1" placeholder="e.g. 55" /></label>
+        </div>
+        <div class="btn-row">
+          <button id="btnSaveOverlay" class="btn-primary">Save CBA Overlay</button>
+          <button id="btnResetOverlay" class="btn-secondary">Reset Overlay</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      <strong>Mandatory Disclaimer:</strong> DutyReady CA is a planning and situational-awareness aid only. It is <strong>not</strong> an approved flight-dispatch legality source, nor is it tax or accounting advice. Always verify flight duty and rest limits against Transport Canada CARs and your Company Operations Manual (COM/CBA). CRA Form TL2 meal claims require your employer to complete and sign Part 3 (Quebec residents also require Form TP-66-V); verify all tax claims with a qualified Canadian tax professional.
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

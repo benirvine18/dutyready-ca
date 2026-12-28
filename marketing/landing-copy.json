@@ -1,0 +1,229 @@
+{
+  "brand": {
+    "name": "DutyReady CA",
+    "domain": "dutyready.ca",
+    "tagline": "Offline-first CARs Subpart 700 duty, rest & CRA TL2 meal-log companion for Canadian commercial pilots.",
+    "builtBy": "Built by a Canadian commercial pilot for CARs 604, 703, 704 & 705 crews."
+  },
+  "hero": {
+    "eyebrow": "CARs 604 \u00b7 703 \u00b7 704 \u00b7 705 \u00b7 Offline-First PWA",
+    "headline": "Stay CARs 700 Legal All Year \u2014 And Export Your 2026 CRA TL2 Meal Log in 1 Click.",
+    "subheadline": "Deterministic Transport Canada Flight & Duty Time math, rolling 7/28/90/365-day compliance gauges, FLICA .ics/CSV drop-in, and CRA Form TL2 Part 2 trip summaries \u2014 works in airplane mode, zero airline logins required.",
+    "primaryCta": {
+      "label": "Try Free CARs 700 Calculator",
+      "subtext": "No account or credit card required"
+    },
+    "secondaryCta": {
+      "label": "Lock Founding Pilot \u2014 CA$39/yr",
+      "subtext": "First 100 pilots \u00b7 Locked for life \u00b7 Regular CA$59/yr"
+    },
+    "trustStrip": [
+      "Unit-tested against Transport Canada AC 700-047 examples",
+      "Works 100% offline in the cockpit (30-day signed entitlement)",
+      "Zero FLICA password scraping \u2014 client-side .ics & CSV import",
+      "60% less than DutyCheck.ca (CA$149.99/yr)"
+    ]
+  },
+  "features": [
+    {
+      "id": "cars-700-engine",
+      "badge": "Free Forever",
+      "title": "Exact CARs Subpart 700 Math With Clause Citations",
+      "description": "Every FDP limit, split-duty extension (700.50), WOCL reduction (700.51), delayed report (700.52), reserve/RAP credit (700.70), positioning (700.43), unforeseen operational circumstance (700.63), and timezone rest (700.42) shows the exact CARs section behind the number."
+    },
+    {
+      "id": "rolling-limits",
+      "badge": "Pro",
+      "title": "Rolling 7 / 28 / 90 / 365-Day Compliance Across Operators",
+      "description": "Track 60h/70h, 112h/192h, 300h, and 1,000h/2,200h cumulative limits with 33% reserve/standby credit and multi-operator baseline hours \u2014 built for pilots moving from 703/704 charter to 705 airlines."
+    },
+    {
+      "id": "cra-tl2-export",
+      "badge": "Pro Annual \u00b7 Q1 Tax Ready",
+      "title": "1-Click CRA Form TL2 Part 2 Meal & Trip Export",
+      "description": "Drop in your 2026 FLICA .ics or Flight Crew View/LogTen CSV to run an instant per-diem pre-check (highest value on U.S. transborder US$23/meal pairings and 703/704 crews; high domestic airline per diems can exceed CRA's CA$69/day cap) and export a 6-year audit-ready Part 2 CSV/printable worksheet. Included in Annual Pro."
+    },
+    {
+      "id": "cba-overlay",
+      "badge": "Pro",
+      "title": "User-Editable Company & CBA Rule Overlays",
+      "description": "Configure your own stricter company or collective-agreement thresholds locally or synced to your account. We never bundle proprietary airline COMs or CBAs \u2014 your rules stay yours."
+    },
+    {
+      "id": "pushback-card",
+      "badge": "Free + Pro",
+      "title": "Shareable 'Crew Scheduling Pushback' Legality Card",
+      "description": "Generate a clean, timestamped summary image showing your report time, sectors, acclimatization state, and exact CARs clause citation to double-check a tight reassignment."
+    },
+    {
+      "id": "offline-pwa",
+      "badge": "Cockpit Ready",
+      "title": "True Offline-First PWA (No App Store Tax)",
+      "description": "Install directly to your iPhone, iPad, or Android Home Screen. Local IndexedDB storage plus a 30-day offline license token means you are never locked out in airplane mode or on a remote ramp."
+    }
+  ],
+  "pricing": {
+    "billingDefault": "annual",
+    "tiers": [
+      {
+        "id": "free",
+        "name": "Free Calculator",
+        "priceCad": "CA$0",
+        "cadence": "forever",
+        "cta": "Open Free Calculator",
+        "highlights": [
+          "Unlimited single-day CARs 604/703/704/705 FDP & min rest",
+          "Split duty, WOCL, reserve, delayed report, positioning & UOC",
+          "Exact CARs clause citations ('Show the Math')",
+          "Shareable Crew Scheduling Pushback legality card"
+        ]
+      },
+      {
+        "id": "founding",
+        "name": "Founding Pilot Pro",
+        "badge": "First 100 Pilots \u00b7 Locked For Life",
+        "priceCad": "CA$39",
+        "cadence": "/year",
+        "regularPriceCad": "CA$59/yr",
+        "cta": "Claim Founding Pilot (CA$39/yr)",
+        "highlights": [
+          "Everything in Free + full Pro access locked at CA$39/yr",
+          "Rolling 7 / 28 / 90 / 365-day flight & duty gauges + 33% reserve",
+          "Multi-operator baseline bridging (703/704 \u2192 705)",
+          "FLICA .ics, Flight Crew View, LogTen & ForeFlight CSV import",
+          "1-click CRA Form TL2 Part 2 meal & trip CSV/PDF export",
+          "Custom user-editable Company/CBA rule overlays",
+          "Cloud sync (Montreal ca-central-1) + 30-day offline license"
+        ]
+      },
+      {
+        "id": "pro-annual",
+        "name": "Pro Annual",
+        "badge": "Most Popular After Founding 100",
+        "priceCad": "CA$59",
+        "cadence": "/year",
+        "monthlyFallback": "or CA$7.99/mo (rolling CARs tracking; CRA TL2 export is Annual-only)",
+        "cta": "Upgrade to Pro (CA$59/yr)",
+        "highlights": [
+          "All Pro features \u2014 60% less than DutyCheck.ca (CA$149.99/yr)",
+          "Annual billing covers full year of CARs tracking + tax-season TL2 export",
+          "Give 2 months, get 2 months referral credit"
+        ]
+      }
+    ]
+  },
+  "comparisonTable": {
+    "columns": [
+      "Feature",
+      "DutyReady CA",
+      "DutyCheck.ca",
+      "Flight Crew View",
+      "ALPA Mobile",
+      "tiredpilots.ca"
+    ],
+    "rows": [
+      [
+        "Annual Price (CAD)",
+        "CA$39 Founding / CA$59/yr",
+        "CA$149.99/yr",
+        "~CA$35/yr (US$24.99)",
+        "Free (705 ALPA only)",
+        "Free"
+      ],
+      [
+        "CARs 604 / 703 / 704 / 705",
+        "Yes (All 4)",
+        "Yes (All 4)",
+        "705 / FLICA focus",
+        "705 only",
+        "700.28 base only"
+      ],
+      [
+        "Rolling 7/28/90/365-Day Limits",
+        "Yes + multi-operator",
+        "Yes",
+        "FLICA-only",
+        "No",
+        "No"
+      ],
+      [
+        "FLICA .ics / CSV Import (No Password)",
+        "Yes",
+        "No",
+        "FLICA-linked",
+        "No",
+        "No"
+      ],
+      [
+        "CRA Form TL2 Part 2 Meal Export",
+        "Yes (1-click CSV/PDF)",
+        "No",
+        "No",
+        "No",
+        "No"
+      ],
+      [
+        "User-Editable CBA Overlays",
+        "Yes (zero airline IP)",
+        "No",
+        "No",
+        "Union-specific",
+        "No"
+      ],
+      [
+        "Offline Cockpit Use",
+        "Yes (PWA + 30d token)",
+        "Yes (iOS app)",
+        "Partial",
+        "Yes",
+        "No"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Does DutyReady CA file my CRA Form TL2 or replace my employer's signature?",
+      "a": "No. Under CRA rules, your airline or operator must still complete and sign Part 3 of Form TL2 (and Quebec residents also file provincial Form TP-66-V). DutyReady CA generates your Part 2 trip and meal calculation and a 6-year audit-ready CSV/PDF log from your imported schedule so you or your accountant don't spend a Sunday counting layovers in Excel."
+    },
+    {
+      "q": "Do I have to give you my FLICA or airline login password?",
+      "a": "Never. Airlines are actively locking down third-party FLICA scrapers. DutyReady CA imports standard .ics calendar exports and CSV files (FLICA, Flight Crew View, LogTen, ForeFlight, or generic CSV) directly in your browser."
+    },
+    {
+      "q": "Why should I 'Add to Home Screen' on iPhone or iPad?",
+      "a": "Apple Safari automatically clears browser storage after 7 days of inactivity on normal tabs. Installing DutyReady CA to your Home Screen ('Share \u2192 Add to Home Screen') exempts it from Safari's 7-day wipe and keeps your duty log and offline calculator ready in airplane mode. Pro accounts also auto-sync to encrypted Canadian servers in Montreal."
+    },
+    {
+      "q": "Does DutyReady CA include my airline's proprietary CBA or Ops Manual?",
+      "a": "No. We only ship public Transport Canada CARs Subpart 700 presets. Pro lets you enter and save your own stricter company or CBA thresholds as a private user overlay so there is zero proprietary airline data in the app."
+    },
+    {
+      "q": "Is this an official dispatch record or tax advice?",
+      "a": "No. DutyReady CA is a deterministic planning and situational-awareness aid. Always verify final legality against Transport Canada CARs, your Company Operations Manual (COM), and Crew Scheduling, and verify tax deductions with CRA Form TL2 guidance or a qualified Canadian tax professional."
+    }
+  ],
+  "inAppMicrocopy": {
+    "iosInstallBanner": {
+      "title": "Keep Your Log Offline on iPhone/iPad",
+      "body": "Tap Share \u2192 Add to Home Screen so iOS Safari never clears your local duty log after 7 days and the calculator opens instantly in airplane mode.",
+      "cta": "Show Me How"
+    },
+    "referralWidget": {
+      "headline": "Give 2 Months, Get 2 Months",
+      "body": "Share your personal link with crewmates. When a fellow pilot upgrades to Pro Annual, you both get 2 free months credited automatically.",
+      "cta": "Copy Crew Referral Link"
+    },
+    "pushbackCardFooter": "Calculated with DutyReady.ca \u00b7 Planning aid only \u2014 verify against CARs Subpart 700 & Company Operations Manual.",
+    "upgradeModal": {
+      "headline": "Unlock Rolling Limits, .ics/CSV Import & 1-Click CRA TL2 Export",
+      "subheadline": "Lock in Founding Pilot pricing at CA$39/yr (regular CA$59/yr) \u2014 less than one airport layover meal.",
+      "cta": "Lock Founding Pilot \u2014 CA$39/yr",
+      "secondaryCta": "Or CA$7.99/month"
+    }
+  },
+  "disclaimers": {
+    "globalFooter": "DutyReady CA is an independent planning and situational-awareness aid. It is not an approved dispatch system, official flight-duty record, or tax filing service. Always verify against Transport Canada CARs Subpart 700, your Company Operations Manual (COM), Crew Scheduling, and CRA Form TL2 guidelines.",
+    "tl2Banner": "CRA Form TL2 Worksheet Aid Only: Uses CRA's simplified rates (CA$23/meal Canada, US$23/meal U.S., max 3 meals/24 hrs, minus tax-free per diems \u00d7 50% on Line 22900). Note: high domestic per diems (CA$3.00\u2013$3.80/hr) may leave CA$0 net domestic claim; U.S. transborder & lower-per-diem 703/704 trips typically drive the claim. Employer must still certify Part 3 (Quebec: also file TP-66-V). Not tax advice.",
+    "cbaBuilderBanner": "User-Entered Rules Only: Custom overlays are created and stored solely by you. Do not upload proprietary airline manuals or confidential CBA documents."
+  }
+}
