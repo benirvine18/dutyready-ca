@@ -1,14 +1,10 @@
 import {
-  calculateDailyDuty,
-  calculateRollingLimits,
-  getDefaultRollingLimits,
-  hoursToHm,
-  parseTimeToMin,
-  minToTime,
+  evaluateDailyDuty,
+  evaluateRollingLimits,
 } from './src/engine/cars700.js';
 import {
-  calculateMedevacDaily,
-  calculateMedevacRolling,
+  evaluateMedevacDuty,
+  evaluateMedevacRolling,
   NORTHERN_EXEMPTION_LIMITS,
 } from './src/engine/medevac.js';
 import {
@@ -22,19 +18,18 @@ import {
   formatDuration,
 } from './src/engine/prefs.js';
 import {
-  DEFAULT_OVERLAY,
-  applyDailyOverlay,
-  applyRollingOverlay,
+  createBlankOverlay,
+  sanitizeOverlay,
 } from './src/engine/overlay.js';
 import {
-  parseIcs,
+  parseIcsSchedule,
   parsePresetCsv,
   dedupeEntries,
   generateAlertIcs,
 } from './src/engine/importers.js';
 import {
   calculateTl2Summary,
-  tl2ToCsv,
+  exportTl2Csv,
 } from './src/engine/tl2.js';
 
 const STORAGE_KEYS = {
@@ -49,7 +44,7 @@ const $ = (id) => document.getElementById(id);
 
 let state = {
   logs: loadJson(STORAGE_KEYS.logs, []),
-  overlay: { ...DEFAULT_OVERLAY, ...loadJson(STORAGE_KEYS.overlay, {}) },
+  overlay: sanitizeOverlay(loadJson(STORAGE_KEYS.overlay, createBlankOverlay())),
   prefs: normalizePrefs(loadJson(STORAGE_KEYS.prefs, DEFAULT_PREFS)),
   timer: loadJson(STORAGE_KEYS.timer, null),
   crTimer: loadJson(STORAGE_KEYS.crTimer, null),
@@ -68,7 +63,6 @@ function loadJson(key, fallback) {
 function saveJson(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
 }
-
 function fmtH(hours) {
   return formatDuration(hours, state.prefs.durationFormat);
 }
@@ -148,7 +142,7 @@ function runDaily() {
 
   let res;
   if (subpart === 'medevac') {
-    const med = calculateMedevacDaily({
+    const med = evaluateMedevacDuty({
       reportTime,
       sectors,
       splitBreakMin: splitBreak,
@@ -166,19 +160,19 @@ function runDaily() {
     });
     res = {
       subpart: 'medevac',
-      maxFdpHours: med.maxFdpHours,
-      fdpEndTime: med.fdpEndTime,
-      releaseTime: med.releaseTime,
+      maxFdpHours: med.effectiveMaxFdpHours,
+      fdpEndTime: med.maxFdpEndClock,
+      releaseTime: med.maxDutyReleaseClock,
       minRestHours: med.minRestHours,
-      earliestNextReport: med.earliestNextReport,
-      governing: 'CARs 700 Div IV Medevac',
+      earliestNextReport: med.earliestNextReportClock,
+      governing: med.governingSource,
       woclStatus: $('mReserveNight').checked ? 'Night Reserve (700.134)' : 'Medevac Div IV',
       woclWarn: $('mReserveNight').checked,
-      citations: med.citations,
-      rapWarning: med.warnings.join(' · '),
+      citations: med.citations || [],
+      rapWarning: med.rapWarning || '',
     };
   } else {
-    const base = calculateDailyDuty({
+    const base = evaluateDailyDuty({
       subpart,
       reportTime,
       sectors,
@@ -190,19 +184,19 @@ function runDaily() {
       suitableAccommodation: suitAcc,
       breakInWocl: $('dBreakWocl').checked,
       rapStartTime: $('dRapStart').value || null,
+      overlay: state.overlay.enabled ? state.overlay : null,
     });
-    const merged = applyDailyOverlay(base, state.overlay, $('dLocation').value);
     res = {
       subpart,
-      maxFdpHours: merged.maxFdpHours,
-      fdpEndTime: merged.fdpEndTime,
-      releaseTime: merged.releaseTime,
-      minRestHours: merged.minRestHours,
-      earliestNextReport: merged.earliestNextReport,
-      governing: merged.governing || 'CARs Base',
-      woclStatus: base.woclOverlap ? 'WOCL Encroachment' : 'No WOCL',
-      woclWarn: !!base.woclOverlap,
-      citations: merged.citations || base.citations,
+      maxFdpHours: base.effectiveMaxFdpHours,
+      fdpEndTime: base.maxFdpEndClock,
+      releaseTime: base.maxDutyReleaseClock,
+      minRestHours: base.minRestHours,
+      earliestNextReport: base.earliestNextReportClock,
+      governing: base.governingSource || 'CARs Base',
+      woclStatus: base.woclInfringed ? 'WOCL Encroachment' : 'No WOCL',
+      woclWarn: !!base.woclInfringed,
+      citations: base.citations || [],
       rapWarning: base.rapWarning || '',
     };
   }
@@ -282,9 +276,7 @@ $('btnStartTimerFromDaily').addEventListener('click', () => {
 $('btnStartFdpNow').addEventListener('click', startFdpTimerNow);
 
 $('btnEnterUoc').addEventListener('click', () => {
-  if (!state.timer || state.timer.mode !== 'fdp') {
-    startFdpTimerNow();
-  }
+  if (!state.timer || state.timer.mode !== 'fdp') startFdpTimerNow();
   const addHrs = state.timer.subpart === 'medevac' ? 3 : 2;
   if (state.timer.uocHours > 0) return;
   state.timer.uocHours = addHrs;
@@ -360,7 +352,6 @@ $('btnExportAlarmIcs').addEventListener('click', () => {
   downloadFile('dutyready-alert.ics', ics, 'text/calendar;charset=utf-8');
 });
 
-// Controlled Rest Timer (45m + 15m recovery)
 $('btnStartCr').addEventListener('click', () => {
   state.crTimer = { startTs: Date.now() };
   saveJson(STORAGE_KEYS.crTimer, state.crTimer);
@@ -435,7 +426,6 @@ function tickTimers() {
     }
   }
 
-  // Controlled Rest 45m + 15m recovery
   if (!state.crTimer) {
     $('crClock').textContent = '45:00';
     $('crClock').className = 'timer-clock ok';
@@ -477,37 +467,28 @@ function renderRolling() {
   alertsEl.innerHTML = '';
 
   if (regime === 'medevac') {
-    const medRes = calculateMedevacRolling(state.logs, {
-      referenceDate: refDate,
+    const medRes = evaluateMedevacRolling(state.logs, refDate, {
       category: opt === 'option2' ? '703' : '704_705',
       onCall: state.prefs.medevacOnCall,
     });
-    if (medRes.alerts.length) {
-      alertsEl.innerHTML = medRes.alerts.map((a) => `<div class="alert warn">${escapeHtml(a)}</div>`).join('');
+    const alerts = [];
+    if (medRes.longFdpAlert) alerts.push(medRes.longFdpAlert);
+    if (medRes.mixedRegime) alerts.push('Mixed regime detected: logs combine Medevac (Div IV) and standard 700 duties — verify transitional off-duty periods.');
+    if (!medRes.offDuty700119.compliant) alerts.push('CAR 700.119(1): Off-duty rest requirement not met in rolling window.');
+    if (alerts.length) {
+      alertsEl.innerHTML = alerts.map((a) => `<div class="alert warn">${escapeHtml(a)}</div>`).join('');
     }
-    const items = [
-      { label: '7-Day Flight (700.103)', used: medRes.totals.flight7d, max: medRes.limits.flight7d },
-      { label: '30-Day Flight (700.103)', used: medRes.totals.flight30d, max: medRes.limits.flight30d },
-      { label: '90-Day Flight (700.103)', used: medRes.totals.flight90d, max: medRes.limits.flight90d },
-      { label: '365-Day Flight (700.103)', used: medRes.totals.flight365d, max: medRes.limits.flight365d },
-      { label: '30-Day Rest Days (700.119)', used: medRes.restDaysIn30d, max: 3, unit: 'days', inverse: true },
-      { label: 'Consecutive >12h FDPs (700.120)', used: medRes.consecutiveOver12h, max: 3, unit: 'days' },
-    ];
+    const items = medRes.flightLimits.map((m) => ({ label: m.label, used: m.used, max: m.max }));
+    items.push({ label: 'Consecutive >12h FDPs (700.120)', used: medRes.consecLongFdp, max: 3, unit: 'days' });
+    items.push({ label: '7-Day Max Consec Off (700.119)', used: medRes.offDuty700119.maxConsecOff7d, max: 1, unit: 'days', inverse: true });
     gaugesEl.innerHTML = items.map(renderGaugeHtml).join('');
   } else {
-    const baseLimits = getDefaultRollingLimits(opt);
-    const limits = applyRollingOverlay(baseLimits, state.overlay);
-    const res = calculateRollingLimits(state.logs, { referenceDate: refDate, dutyOption: opt, limits });
-    const items = [
-      { label: '28-Day Flight (700.27)', used: res.flight28d, max: limits.flight28d },
-      { label: '90-Day Flight (700.27)', used: res.flight90d, max: limits.flight90d },
-      { label: '365-Day Flight (700.27)', used: res.flight365d, max: limits.flight365d },
-      { label: '7-Day Duty (700.29)', used: res.duty7d, max: limits.duty7d },
-      { label: '28-Day Duty (700.29)', used: res.duty28d, max: limits.duty28d },
-      { label: '365-Day Duty (700.29)', used: res.duty365d, max: limits.duty365d },
-    ];
+    const res = evaluateRollingLimits(state.logs, refDate, opt === 'option2' ? 2 : 1, state.overlay.enabled ? state.overlay : null);
+    const items = res.metrics.map((m) => ({ label: m.label, used: m.used, max: m.limit }));
+    const duty7 = res.metrics.find((m) => m.label.includes('7-Day'))?.used || 0;
+    const duty28 = res.metrics.find((m) => m.label.includes('28-Day Duty'))?.used || 0;
     if (state.prefs.northernExemption) {
-      alertsEl.innerHTML = `<div class="exemption-banner"><strong>TC Dec 15, 2026 Northern Exemption Comparison:</strong> 7d Duty ${res.duty7d.toFixed(1)} / ${NORTHERN_EXEMPTION_LIMITS.duty7d}h · 28d Duty ${res.duty28d.toFixed(1)} / ${NORTHERN_EXEMPTION_LIMITS.duty28d}h</div>`;
+      alertsEl.innerHTML = `<div class="exemption-banner"><strong>TC Dec 15, 2026 Northern Exemption Comparison:</strong> 7d Duty ${duty7.toFixed(1)} / ${NORTHERN_EXEMPTION_LIMITS.duty7d}h · 28d Duty ${duty28.toFixed(1)} / ${NORTHERN_EXEMPTION_LIMITS.duty28d}h</div>`;
     }
     gaugesEl.innerHTML = items.map(renderGaugeHtml).join('');
   }
@@ -611,8 +592,7 @@ $('btnClearLogs').addEventListener('click', () => {
 
 // --- TAB 4: 100% OFFLINE NORTH AMERICAN SVG ROUTE MAP ---
 function projectLonLat(lon, lat) {
-  // Simple equirectangular projection tuned for North America (-142..-50 lon, 24..72 lat)
-  const x = ((lon - (-142)) / (92)) * 800;
+  const x = ((lon - (-142)) / 92) * 800;
   const y = ((72 - lat) / 48) * 420;
   return [Math.max(16, Math.min(784, x)), Math.max(16, Math.min(404, y))];
 }
@@ -637,7 +617,6 @@ function renderRouteMap() {
   if (!notes.length) notes.push('Standard domestic pairing (<4 time zones crossed).');
   $('mapRuleNote').textContent = notes.join(' ');
 
-  // Build 100% offline SVG map with TZ bands, 60°N NDA line, all DB dots, and great-circle arcs
   const ndaY = projectLonLat(-100, 60)[1];
   const tzBands = [-120, -105, -90, -75, -60].map((lon) => {
     const x = projectLonLat(lon, 45)[0];
@@ -678,23 +657,19 @@ function renderRouteMap() {
       ${pins}
     </svg>`;
 
-  if (analysis.legs.length) {
-    $('mapLegTable').innerHTML = `
-      <table>
-        <thead><tr><th>Leg</th><th>Cities</th><th>Distance</th><th>TZ Delta</th><th>TL2 Rate</th></tr></thead>
-        <tbody>
-          ${analysis.legs.map((l) => `<tr>
-            <td><strong>${l.from.icao} → ${l.to.icao}</strong></td>
-            <td>${escapeHtml(l.from.name)} → ${escapeHtml(l.to.name)}</td>
-            <td>${l.nm} NM</td>
-            <td>${l.tzDiff}h</td>
-            <td>${l.region === 'US' ? 'US$23' : 'CA$23'}</td>
-          </tr>`).join('')}
-        </tbody>
-      </table>`;
-  } else {
-    $('mapLegTable').innerHTML = '';
-  }
+  $('mapLegTable').innerHTML = analysis.legs.length ? `
+    <table>
+      <thead><tr><th>Leg</th><th>Cities</th><th>Distance</th><th>TZ Delta</th><th>TL2 Rate</th></tr></thead>
+      <tbody>
+        ${analysis.legs.map((l) => `<tr>
+          <td><strong>${l.from.icao} → ${l.to.icao}</strong></td>
+          <td>${escapeHtml(l.from.name)} → ${escapeHtml(l.to.name)}</td>
+          <td>${l.nm} NM</td>
+          <td>${l.tzDiff}h</td>
+          <td>${l.region === 'US' ? 'US$23' : 'CA$23'}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '';
 }
 
 $('btnAnalyzeRoute').addEventListener('click', renderRouteMap);
@@ -727,7 +702,7 @@ $('fileIcs').addEventListener('change', async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
   const text = await file.text();
-  const parsed = parseIcs(text, { tzOffsetHours: state.prefs.homeBaseTzOffset || -5 });
+  const parsed = parseIcsSchedule(text, { tzOffsetHours: state.prefs.homeBaseTzOffset || -5 });
   handleImported(parsed, `ICS (${file.name})`);
 });
 
@@ -759,13 +734,14 @@ function renderTl2() {
   const fx = Number($('tl2Fx').value) || 1.37;
   const prov = $('tl2Prov').value || 'ON';
   const summary = calculateTl2Summary(state.logs, { taxYear: year, usdToCadRate: fx, province: prov });
-  $('tl2Meals').textContent = String(summary.totalMeals);
-  $('tl2Gross').textContent = `$${summary.grossCad.toFixed(2)}`;
-  $('tl2PerDiem').textContent = `$${summary.totalPerDiemCad.toFixed(2)}`;
-  $('tl2Net').textContent = `$${summary.deductibleLine22900Cad.toFixed(2)}`;
+  const totalMeals = (summary.ca?.meals || 0) + (summary.us?.meals || 0);
+  $('tl2Meals').textContent = String(totalMeals);
+  $('tl2Gross').textContent = `$${(summary.totalGrossCad || 0).toFixed(2)}`;
+  $('tl2PerDiem').textContent = `$${(summary.totalPerDiemCad || 0).toFixed(2)}`;
+  $('tl2Net').textContent = `$${(summary.line22900DeductionCad || 0).toFixed(2)}`;
   const notices = [
     'Simplified method: CA$23/meal domestic, US$23/meal U.S. transborder (1 meal per 4h away, max 3/24h).',
-    'Employer must complete and sign CRA Form TL2 Part 3.',
+    ...(summary.warnings || []),
   ];
   if (prov === 'QC') notices.push('Quebec Resident: Revenu Québec Form TP-66-V is also required alongside federal TL2.');
   $('tl2Notices').innerHTML = `<strong>CRA TL2 Compliance Notes:</strong><ul>${notices.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
@@ -777,7 +753,7 @@ $('btnExportTl2').addEventListener('click', () => {
   const fx = Number($('tl2Fx').value) || 1.37;
   const prov = $('tl2Prov').value || 'ON';
   const summary = calculateTl2Summary(state.logs, { taxYear: year, usdToCadRate: fx, province: prov });
-  const csv = tl2ToCsv(summary, { taxYear: year, province: prov });
+  const csv = exportTl2Csv(summary);
   downloadFile(`dutyready-cra-tl2-${year}.csv`, csv, 'text/csv;charset=utf-8');
 });
 
@@ -820,7 +796,7 @@ $('fileRestoreJson').addEventListener('change', async (e) => {
     const data = JSON.parse(await file.text());
     if (Array.isArray(data.logs)) state.logs = data.logs;
     if (data.prefs) state.prefs = normalizePrefs(data.prefs);
-    if (data.overlay) state.overlay = { ...DEFAULT_OVERLAY, ...data.overlay };
+    if (data.overlay) state.overlay = sanitizeOverlay(data.overlay);
     saveJson(STORAGE_KEYS.logs, state.logs);
     saveJson(STORAGE_KEYS.prefs, state.prefs);
     saveJson(STORAGE_KEYS.overlay, state.overlay);
@@ -846,7 +822,7 @@ function hydrateOverlayUi() {
 
 $('btnSaveOverlay').addEventListener('click', () => {
   const numOrNull = (v) => (v === '' || v === null ? null : Number(v));
-  state.overlay = {
+  state.overlay = sanitizeOverlay({
     enabled: $('oEnabled').checked,
     name: $('oName').value.trim() || 'Custom CBA',
     maxFdpCapHours: numOrNull($('oMaxFdp').value),
@@ -854,7 +830,7 @@ $('btnSaveOverlay').addEventListener('click', () => {
     minRestAwayHours: numOrNull($('oRestAway').value),
     flight28dCap: numOrNull($('oFlt28').value),
     duty7dCap: numOrNull($('oDuty7').value),
-  };
+  });
   saveJson(STORAGE_KEYS.overlay, state.overlay);
   runDaily();
   renderRolling();
@@ -863,7 +839,7 @@ $('btnSaveOverlay').addEventListener('click', () => {
 });
 
 $('btnResetOverlay').addEventListener('click', () => {
-  state.overlay = { ...DEFAULT_OVERLAY };
+  state.overlay = createBlankOverlay();
   saveJson(STORAGE_KEYS.overlay, state.overlay);
   hydrateOverlayUi();
   runDaily();
