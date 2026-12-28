@@ -14,8 +14,8 @@ import {
 } from './src/engine/airports.js';
 import {
   DEFAULT_PREFS,
-  normalizePrefs,
-  formatDuration,
+  sanitizePrefs,
+  formatDurationPref,
 } from './src/engine/prefs.js';
 import {
   createBlankOverlay,
@@ -45,7 +45,7 @@ const $ = (id) => document.getElementById(id);
 let state = {
   logs: loadJson(STORAGE_KEYS.logs, []),
   overlay: sanitizeOverlay(loadJson(STORAGE_KEYS.overlay, createBlankOverlay())),
-  prefs: normalizePrefs(loadJson(STORAGE_KEYS.prefs, DEFAULT_PREFS)),
+  prefs: sanitizePrefs(loadJson(STORAGE_KEYS.prefs, DEFAULT_PREFS)),
   timer: loadJson(STORAGE_KEYS.timer, null),
   crTimer: loadJson(STORAGE_KEYS.crTimer, null),
   lastDaily: null,
@@ -64,7 +64,7 @@ function saveJson(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
 }
 function fmtH(hours) {
-  return formatDuration(hours, state.prefs.durationFormat);
+  return formatDurationPref(hours, state.prefs.durationFormat);
 }
 
 // --- Service Worker & iOS Install Banner ---
@@ -761,7 +761,7 @@ $('btnExportTl2').addEventListener('click', () => {
 $('btnSavePrefs').addEventListener('click', () => {
   const icao = ($('pHomeIcao').value || 'CYUL').trim().toUpperCase();
   const ap = lookupAirport(icao);
-  state.prefs = normalizePrefs({
+  state.prefs = sanitizePrefs({
     ...state.prefs,
     defaultSubpart: $('pSubpart').value,
     homeBaseIcao: icao,
@@ -795,7 +795,7 @@ $('fileRestoreJson').addEventListener('change', async (e) => {
   try {
     const data = JSON.parse(await file.text());
     if (Array.isArray(data.logs)) state.logs = data.logs;
-    if (data.prefs) state.prefs = normalizePrefs(data.prefs);
+    if (data.prefs) state.prefs = sanitizePrefs(data.prefs);
     if (data.overlay) state.overlay = sanitizeOverlay(data.overlay);
     saveJson(STORAGE_KEYS.logs, state.logs);
     saveJson(STORAGE_KEYS.prefs, state.prefs);
